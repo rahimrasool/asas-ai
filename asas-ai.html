@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asas AI — Sovereign AI for the Enterprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,380..600&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F1F1EC;
+    --paper-2:#E8E7E0;
+    --white:#FFFFFF;
+    --ink:#0E1512;
+    --ink-2:#16201C;
+    --ink-soft:#51564D;
+    --emerald:#0B5C42;
+    --emerald-bright:#12A074;
+    --line:#D9D8D0;
+    --line-soft:#E4E3DC;
+    --line-dark:rgba(255,255,255,.13);
+    --light-on-dark:#EDEFEB;
+    --muted-on-dark:#9BA49B;
+    --r:14px;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--emerald);color:#fff}
+
+  /* ---------- type ---------- */
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:440;letter-spacing:-.018em;line-height:1.04}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--emerald);
+  }
+  .eyebrow.on-dark{color:var(--emerald-bright)}
+  .lead{font-size:1.12rem;color:var(--ink-soft);max-width:62ch;line-height:1.62}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;
+    font-family:"Space Grotesk",sans-serif;font-size:.94rem;font-weight:500;
+    padding:.72em 1.25em;border-radius:999px;border:1px solid transparent;
+    cursor:pointer;transition:transform .15s ease,background .2s ease,border-color .2s ease,color .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--ink);color:var(--light-on-dark);border-color:var(--ink)}
+  .btn-primary:hover{transform:translateY(-1px);background:var(--emerald);border-color:var(--emerald)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .btn-light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .btn-light:hover{transform:translateY(-1px);background:#fff}
+  .btn-outline-dark{background:transparent;color:var(--light-on-dark);border-color:var(--line-dark)}
+  .btn-outline-dark:hover{border-color:var(--emerald-bright);color:#fff;transform:translateY(-1px)}
+  .arrow{transition:transform .2s ease}
+  .btn:hover .arrow{transform:translateX(3px)}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(241,241,236,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:"Fraunces",serif;font-weight:500;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:baseline}
+  .brand-dot{color:var(--emerald)}
+  .nav-links{display:flex;align-items:center;gap:30px;margin-left:auto;margin-right:30px}
+  .nav-links a{font-size:.93rem;font-weight:500;color:var(--ink);padding:6px 0;position:relative;transition:color .18s ease}
+  .nav-links a.muted{color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--emerald)}
+  .nav-links a[aria-current="page"]{color:var(--emerald)}
+  .nav-links a[data-view]::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--emerald);transition:right .22s ease}
+  .nav-links a[data-view]:hover::after,.nav-links a[aria-current="page"]::after{right:0}
+  .nav-cta{display:flex;align-items:center;gap:16px}
+  .nav-cta .signin{font-size:.93rem;font-weight:500;color:var(--ink-soft)}
+  .nav-cta .signin:hover{color:var(--ink)}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:9px;width:42px;height:38px;cursor:pointer;align-items:center;justify-content:center}
+  .nav-toggle span{display:block;width:18px;height:1.5px;background:var(--ink);position:relative}
+  .nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--ink)}
+  .nav-toggle span::before{top:-5px}.nav-toggle span::after{top:5px}
+  .mobile-panel{display:none;flex-direction:column;gap:4px;padding:12px 28px 24px;border-bottom:1px solid var(--line-soft);background:var(--paper)}
+  .mobile-panel a{padding:11px 0;font-weight:500;border-bottom:1px solid var(--line-soft)}
+  .mobile-panel .btn{margin-top:14px;justify-content:center}
+
+  /* ---------- views ---------- */
+  .view{display:none}
+  .view.active{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  section.block{padding:92px 0}
+  .band-alt{background:var(--paper-2)}
+  .band-dark{background:var(--ink);color:var(--light-on-dark)}
+  .band-dark h2,.band-dark h3{color:var(--white)}
+  .section-head{max-width:64ch}
+  .section-head h2{font-size:clamp(2rem,4.2vw,3.05rem);margin:.5rem 0 1rem}
+  .section-head .lead{margin-top:.5rem}
+
+  /* ---------- hero ---------- */
+  .hero{padding:78px 0 70px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,5.6vw,4.5rem);margin:18px 0 24px;font-weight:420}
+  .hero h1 em{font-style:italic;color:var(--emerald)}
+  .hero .lead{font-size:1.18rem;margin-bottom:34px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* ---------- stack visual ---------- */
+  .stack{position:relative;padding-right:46px}
+  .control-rail{
+    position:absolute;top:0;right:0;bottom:0;width:34px;
+    border:1px solid var(--line);border-radius:10px;background:rgba(11,92,66,.05);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .control-rail span{
+    writing-mode:vertical-rl;transform:rotate(180deg);
+    font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--emerald);white-space:nowrap;
+  }
+  .strata{display:flex;flex-direction:column;gap:7px}
+  .stratum{
+    display:flex;align-items:center;gap:16px;
+    background:var(--white);border:1px solid var(--line);border-left:3px solid var(--emerald);
+    border-radius:11px;padding:14px 18px;
+    box-shadow:0 1px 0 rgba(14,21,18,.03);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+    opacity:0;transform:translateY(12px);
+    animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay:calc(var(--i) * 80ms + 120ms);
+  }
+  .stratum:hover{transform:translateX(5px);box-shadow:0 6px 22px rgba(14,21,18,.07)}
+  .stratum .lc{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--emerald);font-weight:500;width:24px}
+  .stratum .ln{font-family:"Fraunces",serif;font-size:1.06rem;font-weight:480;letter-spacing:-.01em}
+  .bedrock{
+    margin-top:11px;background:var(--ink);color:var(--light-on-dark);
+    border:1px solid var(--ink);border-left:3px solid var(--emerald-bright);border-radius:11px;
+    padding:15px 18px;display:flex;align-items:center;gap:16px;
+    opacity:0;transform:translateY(12px);animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:760ms;
+  }
+  .bedrock .lc{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--emerald-bright);width:24px}
+  .bedrock .ln{font-family:"Fraunces",serif;font-size:1.06rem;color:#fff;font-weight:480}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* ---------- industries strip ---------- */
+  .strip{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:30px 0}
+  .strip-inner{display:flex;align-items:center;gap:36px;flex-wrap:wrap;justify-content:center}
+  .strip-inner .eyebrow{flex:0 0 100%;text-align:center;margin-bottom:6px}
+  .strip-item{font-family:"Fraunces",serif;font-size:1.18rem;color:var(--ink-soft);font-weight:440;letter-spacing:-.01em}
+
+  /* ---------- mini stack (home overview) ---------- */
+  .mini-stack{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .mini-row{display:grid;grid-template-columns:30px 200px 1fr;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+  .mini-row:last-child{border-bottom:none}
+  .mini-row .mi{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--emerald)}
+  .mini-row .mn{font-family:"Fraunces",serif;font-size:1.16rem;font-weight:470}
+  .mini-row .md{color:var(--ink-soft);font-size:.97rem}
+  .mini-cross{margin-top:14px;padding:16px 20px;border:1px dashed var(--line);border-radius:11px;display:flex;gap:14px;align-items:center;background:rgba(11,92,66,.04)}
+  .mini-cross .mi{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--emerald)}
+  .mini-cross .md{color:var(--ink-soft);font-size:.97rem}
+
+  /* ---------- differentiators ---------- */
+  .diff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:48px}
+  .diff{background:var(--paper);padding:30px 26px;display:flex;flex-direction:column;gap:12px}
+  .diff .dn{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--emerald);letter-spacing:.12em}
+  .diff h3{font-size:1.32rem;font-weight:470}
+  .diff p{color:var(--ink-soft);font-size:.96rem}
+
+  /* ---------- products: layers ---------- */
+  .layer{border-top:1px solid var(--line);padding:54px 0}
+  .layer:first-of-type{border-top:none;padding-top:18px}
+  .layer-grid{display:grid;grid-template-columns:330px 1fr;gap:54px;align-items:start}
+  .layer-id{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.18em;color:var(--emerald);margin-bottom:14px}
+  .layer-head h3{font-size:clamp(1.7rem,2.8vw,2.3rem);font-weight:450;margin-bottom:12px}
+  .layer-head p{color:var(--ink-soft);font-size:1rem;max-width:34ch}
+  .layer-foundation{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;color:var(--emerald);text-transform:uppercase;padding:5px 11px;border:1px solid var(--line);border-radius:999px}
+  .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+  .prod{background:var(--white);padding:22px 22px;display:flex;flex-direction:column;gap:7px;transition:background .18s ease}
+  .prod:hover{background:#FBFBF9}
+  .prod .pn{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.02rem;display:flex;align-items:center;gap:9px}
+  .prod .pn::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--emerald);flex:0 0 auto}
+  .prod .pd{color:var(--ink-soft);font-size:.92rem;line-height:1.55}
+
+  /* control plane band on products */
+  .control-band{background:var(--ink);color:var(--light-on-dark);border-radius:var(--r);padding:46px 44px;margin-top:8px;position:relative;overflow:hidden}
+  .control-band::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(18,160,116,.12),transparent 60%)}
+  .control-band > *{position:relative}
+  .control-band .layer-id{color:var(--emerald-bright)}
+  .control-band h3{font-size:clamp(1.7rem,2.8vw,2.3rem);font-weight:450;color:#fff;margin-bottom:10px}
+  .control-band .cb-lead{color:var(--muted-on-dark);max-width:60ch;margin-bottom:30px}
+  .cb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:12px;overflow:hidden}
+  .cb-item{background:var(--ink-2);padding:20px 18px;display:flex;flex-direction:column;gap:7px}
+  .cb-item .pn{font-weight:600;font-size:.98rem;color:#fff;display:flex;align-items:center;gap:8px}
+  .cb-item .pn::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--emerald-bright)}
+  .cb-item .pd{color:var(--muted-on-dark);font-size:.88rem;line-height:1.5}
+
+  /* ---------- customers ---------- */
+  .ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+  .ind-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .ind-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(14,21,18,.07);border-color:var(--emerald)}
+  .ind-icon{width:46px;height:46px;border-radius:11px;background:rgba(11,92,66,.07);display:flex;align-items:center;justify-content:center;color:var(--emerald);margin-bottom:20px}
+  .ind-icon svg{width:24px;height:24px}
+  .ind-card h3{font-size:1.5rem;font-weight:460;margin-bottom:7px}
+  .ind-card .ind-pos{color:var(--ink);font-weight:500;font-size:.98rem;margin-bottom:18px}
+  .ind-uses{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+  .ind-uses li{position:relative;padding-left:20px;color:var(--ink-soft);font-size:.93rem;line-height:1.5}
+  .ind-uses li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:1.5px;background:var(--emerald)}
+  .ind-tag{margin-top:auto;align-self:flex-start;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald);background:rgba(11,92,66,.07);padding:5px 11px;border-radius:999px}
+
+  /* ---------- cta band ---------- */
+  .cta{padding:96px 0}
+  .cta-inner{text-align:center;max-width:720px;margin:0 auto}
+  .cta-inner h2{font-size:clamp(2.1rem,4.4vw,3.2rem);font-weight:440;margin:18px 0 18px}
+  .cta-inner .lead{margin:0 auto 32px;color:var(--muted-on-dark)}
+  .cta-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:var(--muted-on-dark);padding:66px 0 34px;border-top:1px solid var(--line-dark)}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:46px;border-bottom:1px solid var(--line-dark)}
+  .foot-brand .brand{color:#fff}
+  .foot-brand p{margin-top:14px;max-width:30ch;font-size:.92rem;line-height:1.55}
+  .foot-brand .mono-note{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;color:var(--emerald-bright)}
+  .foot-col h4{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-on-dark);margin-bottom:16px;font-weight:500}
+  .foot-col a{display:block;color:var(--light-on-dark);font-size:.92rem;padding:6px 0;opacity:.82;transition:opacity .15s ease,color .15s ease}
+  .foot-col a:hover{opacity:1;color:var(--emerald-bright)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:.82rem;flex-wrap:wrap;gap:10px}
+  .foot-bottom .mono{font-size:.74rem}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- illustrated sections ---------- */
+  .illus{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .illus-copy h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:450;margin:.55rem 0 1rem}
+  .illus-art{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:34px 32px;box-shadow:0 1px 0 rgba(14,21,18,.03)}
+  .art-foot{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
+
+  .flow-svg,.peri-svg{width:100%;height:auto;display:block;overflow:visible}
+  .flow-line{stroke:var(--line);stroke-width:1.5}
+  .flow-node circle{fill:#fff;stroke:var(--line);stroke-width:1.5}
+  .flow-node.active circle{fill:rgba(11,92,66,.08);stroke:var(--emerald)}
+  .flow-dot{fill:var(--emerald);animation:flowmove 3.4s cubic-bezier(.55,0,.45,1) infinite}
+  @keyframes flowmove{0%{transform:translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(640px);opacity:0}}
+  .flow-label{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink-soft);letter-spacing:.03em}
+  .flow-label.em{fill:var(--emerald)}
+  .verified-badge{display:inline-flex;align-items:center;gap:7px;margin-top:20px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald);background:rgba(11,92,66,.07);border:1px solid rgba(11,92,66,.22);padding:7px 13px;border-radius:999px}
+
+  .peri-boundary{fill:rgba(11,92,66,.045);stroke:var(--emerald);stroke-width:1.6;stroke-dasharray:7 6}
+  .peri-pulse{fill:none;stroke:var(--emerald);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center;animation:peripulse 3.2s ease-out infinite}
+  @keyframes peripulse{0%{opacity:.5;transform:scale(.985)}100%{opacity:0;transform:scale(1.05)}}
+  .peri-txt{font-family:"IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+  .peri-blocked{stroke:#B5443A;stroke-width:1.5;stroke-dasharray:4 4}
+
+  /* ---------- stats strip ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{background:var(--paper);padding:34px 22px;text-align:center}
+  .stat .sv{font-family:"Fraunces",serif;font-size:2.3rem;font-weight:470;line-height:1;letter-spacing:-.01em}
+  .stat .sv .u{color:var(--emerald)}
+  .stat .sl{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px}
+
+  /* ---------- diff illustration ---------- */
+  .diff-ill{color:var(--emerald);margin-bottom:2px}
+  .diff-ill svg{width:32px;height:32px;display:block}
+
+  @media(max-width:980px){
+    .illus{grid-template-columns:1fr;gap:36px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+
+  /* ---------- responsive ---------- */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .stack{max-width:520px}
+    .diff-grid{grid-template-columns:repeat(2,1fr)}
+    .cb-grid{grid-template-columns:repeat(2,1fr)}
+    .layer-grid{grid-template-columns:1fr;gap:28px}
+    .ind-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+    .mini-row{grid-template-columns:30px 1fr;}
+    .mini-row .md{grid-column:2}
+  }
+  @media(max-width:680px){
+    .nav-links,.nav-cta{display:none}
+    .nav-toggle{display:flex}
+    section.block{padding:64px 0}
+    .prod-grid{grid-template-columns:1fr}
+    .diff-grid{grid-template-columns:1fr}
+    .cb-grid{grid-template-columns:1fr}
+    .ind-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .control-band{padding:34px 24px}
+    .hero h1{font-size:2.5rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important}
+    .reveal{opacity:1;transform:none;transition:none}
+    .stratum,.bedrock{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ============================================================
+     INTERACTIVE ARTIFACTS
+     ============================================================ */
+
+  /* shared widget bits */
+  .ui-btn{
+    display:inline-flex;align-items:center;gap:.45em;
+    font-family:"Space Grotesk",sans-serif;font-size:.86rem;font-weight:500;
+    padding:.6em 1.05em;border-radius:999px;border:1px solid var(--line);
+    background:var(--white);color:var(--ink);cursor:pointer;
+    transition:transform .15s ease,background .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .ui-btn:hover{transform:translateY(-1px);border-color:var(--ink)}
+  .ui-btn:disabled{opacity:.5;cursor:default;transform:none}
+  .ui-btn.primary{background:var(--ink);color:var(--light-on-dark);border-color:var(--ink)}
+  .ui-btn.primary:hover{background:var(--emerald);border-color:var(--emerald)}
+  .widget-cap{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+  /* ---------- 3D stack (hero) ---------- */
+  .stack3d{max-width:430px;margin:0 auto;width:100%}
+  .scene{perspective:1300px;perspective-origin:55% 38%}
+  .scene-inner{
+    position:relative;transform-style:preserve-3d;
+    transform:rotateX(9deg) rotateY(-20deg);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+    display:flex;flex-direction:column;gap:8px;
+    padding:6px 30px 6px 6px;
+  }
+  .scene-inner.idle{animation:float3d 6.5s ease-in-out infinite}
+  @keyframes float3d{0%,100%{translate:0 0}50%{translate:0 -7px}}
+
+  .slab{
+    --i:0;
+    --ext:1px 1px 0 #cfd3cb,2px 2px 0 #c8cdc4,3px 3px 0 #c1c6bd,4px 4px 0 #babfb6,5px 5px 0 #b3b8af,6px 6px 0 #acb1a8;
+    position:relative;display:flex;align-items:center;gap:13px;width:100%;
+    text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);
+    background:var(--white);border:1px solid var(--line);border-left:3px solid var(--emerald);
+    border-radius:11px;padding:12px 16px;
+    box-shadow:var(--ext),8px 11px 22px rgba(14,21,18,.10);
+    transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .2s ease,background .2s ease;
+    opacity:0;animation:slabIn .6s cubic-bezier(.2,.7,.2,1) forwards;
+    animation-delay:calc(var(--i) * 72ms + 160ms);
+  }
+  @keyframes slabIn{
+    from{opacity:0;transform:translateZ(calc(var(--i) * 4px)) translateY(16px) scale(.985)}
+    to{opacity:1;transform:translateZ(calc(var(--i) * 4px)) translateY(0) scale(1)}
+  }
+  .slab:hover,.slab:focus-visible{
+    transform:translateZ(calc(var(--i) * 4px + 46px)) translateX(-11px) scale(1.015) !important;
+    border-left-color:var(--emerald-bright);background:#fff;
+    box-shadow:var(--ext),16px 21px 38px rgba(14,21,18,.17) !important;
+    outline:none;z-index:6;
+  }
+  .slab.active{
+    transform:translateZ(calc(var(--i) * 4px + 40px)) translateX(-11px) !important;
+    border-left-color:var(--emerald-bright);
+    box-shadow:var(--ext),14px 19px 34px rgba(11,92,66,.22) !important;
+    z-index:5;
+  }
+  .slab .si{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--emerald);font-weight:500;width:22px;flex:0 0 auto}
+  .slab .sn{font-family:"Fraunces",serif;font-size:1.04rem;font-weight:480;letter-spacing:-.01em;flex:1}
+  .slab .smeta{font-family:"IBM Plex Mono",monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);opacity:0;transition:opacity .2s ease}
+  .slab:hover .smeta,.slab:focus-visible .smeta,.slab.active .smeta{opacity:1}
+  .slab.bedrock3d{
+    --ext:1px 1px 0 #0b100d,2px 2px 0 #0a0f0c,3px 3px 0 #090d0b,4px 4px 0 #080c0a,5px 5px 0 #070b09,6px 6px 0 #060a08;
+    background:var(--ink);color:var(--light-on-dark);border:1px solid var(--ink);border-left:3px solid var(--emerald-bright);margin-top:5px;
+  }
+  .slab.bedrock3d .si{color:var(--emerald-bright)}
+  .slab.bedrock3d .sn{color:#fff}
+
+  .rail3d{
+    position:absolute;top:8px;bottom:8px;right:-8px;width:30px;
+    border:1px solid rgba(11,92,66,.32);border-radius:9px;
+    background:linear-gradient(160deg,rgba(18,160,116,.16),rgba(11,92,66,.06));
+    display:flex;align-items:center;justify-content:center;
+    transform:translateZ(-30px);pointer-events:none;
+  }
+  .rail3d span{
+    writing-mode:vertical-rl;transform:rotate(180deg);
+    font-family:"IBM Plex Mono",monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--emerald);white-space:nowrap;
+  }
+  .slab-readout{
+    margin-top:22px;padding:15px 17px;border:1px solid var(--line-soft);border-radius:11px;
+    background:rgba(11,92,66,.04);min-height:84px;
+  }
+  .slab-readout .ro-k{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--emerald)}
+  .slab-readout .ro-n{font-family:"Fraunces",serif;font-size:1.18rem;font-weight:470;margin:4px 0 5px;letter-spacing:-.01em}
+  .slab-readout .ro-d{font-size:.9rem;color:var(--ink-soft);line-height:1.5}
+
+  /* ---------- boundary simulator ---------- */
+  .bsim-stage{width:100%;height:auto;display:block;overflow:visible}
+  .bsim-wall{fill:rgba(11,92,66,.045);stroke:var(--emerald);stroke-width:1.6;stroke-dasharray:7 6;transition:stroke .25s ease,fill .25s ease}
+  .bsim.alert .bsim-wall{stroke:#B5443A;fill:rgba(181,68,58,.06)}
+  .bsim-node rect{fill:#fff;stroke:var(--line);stroke-width:1.4;transition:stroke .2s ease,fill .2s ease}
+  .bsim-node text{font-family:"IBM Plex Mono",monospace;font-size:9px;fill:var(--ink-soft);letter-spacing:.04em}
+  .bsim-node.hot rect{stroke:var(--emerald);fill:rgba(11,92,66,.1)}
+  .bsim-node.hot text{fill:var(--emerald)}
+  .bsim-link{stroke:var(--line);stroke-width:1.4}
+  .bsim-cloud{fill:none;stroke:#8A8E85;stroke-width:1.3}
+  .bsim-egress{stroke:#B5443A;stroke-width:1.5;stroke-dasharray:4 4;opacity:0;transition:opacity .2s ease}
+  .bsim-x{opacity:0;transition:opacity .2s ease}
+  .bsim.try-egress .bsim-egress,.bsim.try-egress .bsim-x{opacity:1}
+  .bsim-packet{fill:var(--emerald);transition:transform .5s cubic-bezier(.45,0,.45,1)}
+  .bsim-packet.bad{fill:#B5443A}
+  .bsim-label{font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase}
+  .bsim-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:16px}
+  .bsim-tally{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .bsim-tally b{color:var(--emerald)}
+  .bsim-log{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:6px;min-height:58px}
+  .bsim-log li{font-family:"IBM Plex Mono",monospace;font-size:.72rem;line-height:1.45;color:var(--ink-soft);opacity:0;animation:logIn .3s ease forwards}
+  .bsim-log li.ok{color:var(--emerald)}
+  .bsim-log li.no{color:#B5443A}
+  @keyframes logIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* ---------- verification gate ---------- */
+  .vgate-answer{border:1px solid var(--line-soft);border-radius:11px;padding:16px 17px;background:rgba(11,92,66,.03)}
+  .vgate-answer .va-k{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .vgate-answer .va-tag{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--emerald)}
+  .vgate-answer .va-txt{font-size:.95rem;line-height:1.55;color:var(--ink)}
+  .vgate-checks{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+  .vcheck{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line-soft);border-radius:10px;background:var(--white);transition:border-color .2s ease,background .2s ease}
+  .vcheck.pass{border-color:rgba(11,92,66,.4);background:rgba(11,92,66,.05)}
+  .vcheck.fail{border-color:rgba(181,68,58,.45);background:rgba(181,68,58,.05)}
+  .vcheck.off{opacity:.5}
+  .vc-state{width:18px;height:18px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:var(--ink-soft)}
+  .vcheck.pass .vc-state{background:var(--emerald)}
+  .vcheck.fail .vc-state{background:#B5443A}
+  .vc-main{flex:1;min-width:0}
+  .vc-name{font-size:.92rem;font-weight:500}
+  .vc-why{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:#B5443A;margin-top:2px;opacity:0;height:0;overflow:hidden;transition:opacity .2s ease}
+  .vcheck.fail .vc-why{opacity:1;height:auto;margin-top:3px}
+  .vcheck.off .vc-why{opacity:0;height:0;margin-top:0}
+  .vtoggle{position:relative;width:38px;height:21px;border-radius:999px;border:none;background:var(--line);cursor:pointer;flex:0 0 auto;transition:background .2s ease;padding:0}
+  .vtoggle[aria-pressed="true"]{background:var(--emerald)}
+  .vtoggle::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .2s ease;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .vtoggle[aria-pressed="true"]::after{transform:translateX(17px)}
+  .vgate-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .vgate-verdict{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);transition:all .25s ease}
+  .vgate-verdict.pass{color:var(--emerald);background:rgba(11,92,66,.08);border-color:rgba(11,92,66,.3)}
+  .vgate-verdict.block{color:#B5443A;background:rgba(181,68,58,.07);border-color:rgba(181,68,58,.32)}
+  .vgate-verdict.pulse{animation:vpulse .4s ease}
+  @keyframes vpulse{0%{transform:scale(.94);opacity:.6}100%{transform:scale(1);opacity:1}}
+
+  /* ---------- industry configurator ---------- */
+  .cfg{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start;margin-top:40px}
+  .cfg-chips{display:flex;flex-wrap:wrap;gap:9px}
+  .cfg-chip{
+    font-family:"Space Grotesk",sans-serif;font-size:.9rem;font-weight:500;
+    padding:.55em 1em;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink-soft);cursor:pointer;
+    transition:all .18s ease;
+  }
+  .cfg-chip:hover{border-color:var(--ink);color:var(--ink)}
+  .cfg-chip[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  .cfg-summary{margin-top:22px;font-size:1.02rem;line-height:1.55;color:var(--ink);min-height:52px;transition:opacity .25s ease}
+  .cfg-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .cfg-tag{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald);background:rgba(11,92,66,.07);border:1px solid rgba(11,92,66,.18);padding:5px 11px;border-radius:999px}
+  .cfg-stack{display:flex;flex-direction:column;gap:6px}
+  .cfg-row{
+    display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:center;
+    padding:13px 16px;border:1px solid var(--line-soft);border-radius:10px;background:var(--white);
+    opacity:.45;transition:opacity .3s ease,border-color .3s ease,background .3s ease,box-shadow .3s ease;
+  }
+  .cfg-row.on{opacity:1;border-color:rgba(11,92,66,.3);background:linear-gradient(100deg,rgba(11,92,66,.06),rgba(18,160,116,.03));box-shadow:0 2px 12px rgba(14,21,18,.05)}
+  .cfg-row .cr-i{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--emerald)}
+  .cfg-row .cr-n{font-family:"Fraunces",serif;font-size:1.05rem;font-weight:470}
+  .cfg-row .cr-tick{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;background:var(--line);transition:background .3s ease}
+  .cfg-row.on .cr-tick{background:var(--emerald)}
+
+  /* ---------- stats count-up ---------- */
+  .stat .sv .num{font-variant-numeric:tabular-nums}
+
+  @media(max-width:980px){
+    .cfg{grid-template-columns:1fr;gap:30px}
+  }
+  @media(max-width:680px){
+    .rail3d{right:-22px}
+    .stack3d{max-width:360px}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .slab{opacity:1 !important;animation:none !important}
+    .scene-inner{transform:rotateX(9deg) rotateY(-20deg) !important;animation:none !important}
+    .scene-inner.idle{animation:none !important}
+    .bsim-log li{opacity:1 !important;animation:none !important}
+    .bsim-packet{transition:none !important}
+    .vgate-verdict.pulse{animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" data-view="overview" href="#overview">Asas <span class="brand-dot">AI</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a data-view="products" href="#products">Products</a>
+      <a data-view="customers" href="#customers">Customers</a>
+      <a class="muted deco" href="#">Platform</a>
+      <a class="muted deco" href="#">Docs</a>
+      <a class="muted deco" href="#">Company</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="signin deco" href="#">Sign in</a>
+      <a class="btn btn-primary deco" href="#">Book a demo</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a data-view="overview" href="#overview">Overview</a>
+    <a data-view="products" href="#products">Products</a>
+    <a data-view="customers" href="#customers">Customers</a>
+    <a class="deco" href="#">Platform</a>
+    <a class="deco" href="#">Docs</a>
+    <a class="deco" href="#">Company</a>
+    <a class="btn btn-primary deco" href="#">Book a demo</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="view active" id="view-overview" data-view-panel>
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Sovereign AI Infrastructure — Pakistan</span>
+        <h1>The AI stack that runs on <em>your own ground.</em></h1>
+        <p class="lead">Asas AI gives Pakistan's enterprises the full stack — sovereign models, retrieval, agents, and the controls to govern them — running on infrastructure you own, with data that never leaves the country.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary deco" href="#">Book a demo</a>
+          <a class="btn btn-ghost" data-view="products" href="#products">Explore the stack <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="stack3d" id="stack3d">
+          <div class="scene">
+            <div class="scene-inner" id="scene3d" role="group" aria-label="The Asas AI stack — seven layers on a sovereign foundation. Hover, tap, or use arrow keys to explore each layer.">
+              <span class="rail3d"><span>Governance · Trust</span></span>
+              <button type="button" class="slab" style="--i:7" data-ix="06" data-name="Security" data-desc="Defend the whole stack — guardrails, AI threat defense, data-loss prevention, and access control." data-meta="defense"><span class="si">06</span><span class="sn">Security</span><span class="smeta">defense</span></button>
+              <button type="button" class="slab" style="--i:6" data-ix="05" data-name="AI Training" data-desc="Bring your people up to speed — adaptive learning, role-based onboarding, and AI literacy." data-meta="people"><span class="si">05</span><span class="sn">AI Training</span><span class="smeta">people</span></button>
+              <button type="button" class="slab" style="--i:5" data-ix="04" data-name="Applications" data-desc="Ready-made AI for every team — service, meetings, office suite, analytics, and more." data-meta="apps"><span class="si">04</span><span class="sn">Applications</span><span class="smeta">apps</span></button>
+              <button type="button" class="slab" style="--i:4" data-ix="03" data-name="Agents" data-desc="Automate routine work safely — no-code builder, orchestration runtime, and human-in-the-loop control." data-meta="automation"><span class="si">03</span><span class="sn">Agents</span><span class="smeta">automation</span></button>
+              <button type="button" class="slab" style="--i:3" data-ix="02" data-name="Knowledge &amp; Retrieval" data-desc="Turn documents into answers with a knowledge graph and permission-aware enterprise search." data-meta="retrieval"><span class="si">02</span><span class="sn">Knowledge &amp; Retrieval</span><span class="smeta">retrieval</span></button>
+              <button type="button" class="slab" style="--i:2" data-ix="01" data-name="Models &amp; Infrastructure" data-desc="Run and fine-tune frontier open models on infrastructure you own, served fast and routed by cost." data-meta="compute"><span class="si">01</span><span class="sn">Models &amp; Infrastructure</span><span class="smeta">compute</span></button>
+              <button type="button" class="slab" style="--i:1" data-ix="00" data-name="Data &amp; Integration" data-desc="Connect and prepare enterprise data — connectors, document intelligence, lineage, and permissions." data-meta="data"><span class="si">00</span><span class="sn">Data &amp; Integration</span><span class="smeta">data</span></button>
+              <button type="button" class="slab bedrock3d" style="--i:0" data-ix="—" data-name="Sovereign Infrastructure" data-desc="Your own hardware, in-country. Every layer above runs here — and nothing crosses the boundary." data-meta="foundation"><span class="si">—</span><span class="sn">Sovereign Infrastructure</span><span class="smeta">foundation</span></button>
+            </div>
+          </div>
+          <div class="slab-readout" id="slabReadout" aria-live="polite">
+            <div class="ro-k">The stack</div>
+            <div class="ro-n">Seven layers, one foundation.</div>
+            <div class="ro-d">Hover, tap, or arrow-key through a layer to see what it does — all of it on infrastructure you own.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <span class="eyebrow">Built for regulated industries</span>
+      <span class="strip-item">Fintech</span>
+      <span class="strip-item">Government</span>
+      <span class="strip-item">Defense</span>
+      <span class="strip-item">Banking</span>
+      <span class="strip-item">Insurance</span>
+      <span class="strip-item">Retail</span>
+      <span class="strip-item">Oil &amp; Gas</span>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The stack</span>
+        <h2>One stack, end to end.</h2>
+        <p class="lead">Every layer of the enterprise AI stack, built to work together — from the data foundation to the applications your teams use daily, with a single control plane governing all of it.</p>
+      </div>
+      <div class="mini-stack reveal">
+        <div class="mini-row"><span class="mi">00</span><span class="mn">Data &amp; Integration</span><span class="md">Connect and prepare enterprise data — connectors, multilingual document intelligence, lineage, and permissions.</span></div>
+        <div class="mini-row"><span class="mi">01</span><span class="mn">Models &amp; Infrastructure</span><span class="md">Run and fine-tune frontier open models on infrastructure you own, served fast and routed by cost.</span></div>
+        <div class="mini-row"><span class="mi">02</span><span class="mn">Knowledge &amp; Retrieval</span><span class="md">Turn documents into answers with a knowledge graph and permission-aware enterprise search.</span></div>
+        <div class="mini-row"><span class="mi">03</span><span class="mn">Agents</span><span class="md">Automate routine work safely — no-code builder, orchestration runtime, and human-in-the-loop control.</span></div>
+        <div class="mini-row"><span class="mi">04</span><span class="mn">Applications</span><span class="md">Ready-made AI for every team — service, meetings, office suite, analytics, and more.</span></div>
+        <div class="mini-row"><span class="mi">05</span><span class="mn">AI Training</span><span class="md">Bring your people up to speed — adaptive learning, role-based onboarding, and AI literacy.</span></div>
+        <div class="mini-row"><span class="mi">06</span><span class="mn">Security</span><span class="md">Defend the whole stack — guardrails, AI threat defense, data-loss prevention, and access control.</span></div>
+        <div class="mini-cross"><span class="mi">CONTROL PLANE</span><span class="md">Governance &amp; Trust — observability, deterministic verification, audit, cost, and compliance across every layer.</span></div>
+      </div>
+      <div style="margin-top:36px" class="reveal">
+        <a class="btn btn-ghost" data-view="products" href="#products">See all products <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats reveal" id="statsStrip">
+    <div class="stat"><div class="sv"><span class="num" data-to="100">0</span><span class="u">%</span></div><div class="sl">On your own hardware</div></div>
+    <div class="stat"><div class="sv"><span class="num" data-to="0">0</span></div><div class="sl">Cross-border transfers</div></div>
+    <div class="stat"><div class="sv"><span class="num" data-to="7" data-pad="2">0</span></div><div class="sl">Layers, end to end</div></div>
+    <div class="stat"><div class="sv">UR<span class="u"> · </span>EN</div><div class="sl">Urdu &amp; English</div></div>
+  </div>
+
+  <section class="block" id="configurator">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Map your stack</span>
+        <h2>See the stack for your industry.</h2>
+        <p class="lead">Every sector leans on different layers and answers to different regulators. Pick yours to see which parts of the stack light up — and the compliance posture that comes with them.</p>
+      </div>
+      <div class="cfg reveal">
+        <div>
+          <div class="cfg-chips" id="cfgChips" role="group" aria-label="Choose an industry"></div>
+          <p class="cfg-summary" id="cfgSummary" aria-live="polite"></p>
+          <div class="cfg-tags" id="cfgTags"></div>
+        </div>
+        <div class="cfg-stack" id="cfgStack" aria-label="Recommended stack layers"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band-alt">
+    <div class="wrap illus">
+      <div class="illus-copy reveal">
+        <span class="eyebrow">Deterministic verification</span>
+        <h2>Every answer is checked before it ships.</h2>
+        <p class="lead">A model that's usually right isn't enough for a bank or a ministry. In Asas AI, every response runs through a deterministic verification step — retrieved from your knowledge, generated, then checked against your rules — so what reaches a user is verified, not just plausible.</p>
+        <span class="verified-badge">✓ Verified before delivery</span>
+      </div>
+      <div class="illus-art reveal">
+        <div class="vgate" id="vgate">
+          <div class="vgate-answer">
+            <div class="va-k">
+              <span class="va-tag">Candidate answer</span>
+              <button type="button" class="ui-btn" id="vgateNext">Try another →</button>
+            </div>
+            <div class="va-txt" id="vgateText"></div>
+          </div>
+          <div class="vgate-checks" id="vgateChecks"></div>
+          <div class="vgate-foot">
+            <button type="button" class="ui-btn primary" id="vgateRun">Check answer</button>
+            <span class="widget-cap">Deterministic · rule-based</span>
+            <span class="vgate-verdict" id="vgateVerdict">Awaiting check</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap illus">
+      <div class="illus-art reveal">
+        <div class="bsim" id="bsim">
+          <svg class="bsim-stage" viewBox="0 0 470 320" role="img" aria-label="An interactive diagram of your in-country data center. A query is handled entirely inside the boundary; an external API call is blocked at the egress.">
+            <g class="bsim-cloud" transform="translate(10,18)">
+              <path d="M384 52c-11 0-20 8-21 18-10 1-18 9-18 19 0 11 9 20 20 20h40c12 0 22-10 22-22 0-11-9-20-20-21-1-8-11-14-23-14z"/>
+            </g>
+            <text class="bsim-label" x="394" y="118" text-anchor="middle" fill="#8A8E85">Public cloud</text>
+
+            <polyline class="bsim-egress" fill="none" points="284,238 318,118 372,108"/>
+
+            <rect class="bsim-wall" x="18" y="64" width="300" height="240" rx="16"/>
+            <text class="bsim-label" x="168" y="84" text-anchor="middle" fill="#0B5C42" font-size="10">Your data center · Pakistan</text>
+
+            <polyline class="bsim-link" fill="none" points="18,250 66,250 120,150 185,115 250,160 284,250"/>
+
+            <g><path class="bsim-link" d="M6 244l8 6-8 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text class="bsim-label" x="2" y="233" fill="#51564D">Query</text></g>
+
+            <g class="bsim-node" id="bn_ingest"><rect x="39" y="238" width="54" height="24" rx="6"/><text x="66" y="253" text-anchor="middle">Ingest</text></g>
+            <g class="bsim-node" id="bn_models"><rect x="93" y="138" width="54" height="24" rx="6"/><text x="120" y="153" text-anchor="middle">Models</text></g>
+            <g class="bsim-node" id="bn_retr"><rect x="158" y="103" width="54" height="24" rx="6"/><text x="185" y="118" text-anchor="middle">Retrieval</text></g>
+            <g class="bsim-node" id="bn_agents"><rect x="223" y="148" width="54" height="24" rx="6"/><text x="250" y="163" text-anchor="middle">Agents</text></g>
+            <g class="bsim-node" id="bn_resp"><rect x="257" y="238" width="54" height="24" rx="6"/><text x="284" y="253" text-anchor="middle">Response</text></g>
+
+            <g class="bsim-x"><circle cx="318" cy="118" r="9" fill="#fff" stroke="#B5443A" stroke-width="1.4"/><path d="M314 114l8 8M322 114l-8 8" stroke="#B5443A" stroke-width="1.4" stroke-linecap="round"/></g>
+
+            <circle class="bsim-packet" id="bsimPacket" r="6" cx="0" cy="0" style="visibility:hidden" transform="translate(40,250)"/>
+          </svg>
+          <div class="bsim-controls">
+            <button type="button" class="ui-btn primary" id="bsimQuery">Send a query</button>
+            <button type="button" class="ui-btn" id="bsimEgress">Try an external call</button>
+            <span class="bsim-tally">Cross-border transfers: <b id="bsimTally">0</b></span>
+          </div>
+          <ul class="bsim-log" id="bsimLog"></ul>
+        </div>
+      </div>
+      <div class="illus-copy reveal">
+        <span class="eyebrow">Sovereign by design</span>
+        <h2>Your data never leaves the building.</h2>
+        <p class="lead">Models, retrieval, and inference all run inside your own data center. Nothing is sent to an external API, nothing crosses the border — and the audit trail proves it. For the regulators who decide whether you can use AI at all, that's the whole game.</p>
+        <div style="margin-top:26px"><a class="btn btn-ghost" data-view="customers" href="#customers">See it by industry <span class="arrow">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block band-alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why Asas AI</span>
+        <h2>Built for the enterprises regulators watch.</h2>
+      </div>
+      <div class="diff-grid reveal">
+        <div class="diff"><span class="diff-ill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dn">01</span><h3>Sovereign by default</h3><p>Models and data stay inside your data center. Nothing crosses the border, and you can prove it.</p></div>
+        <div class="diff"><span class="diff-ill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><polyline points="20.5 4 20.5 8.2 16.3 8.2"/><path d="M9 12.2l2.1 2.1 4-4.2"/></svg></span><span class="dn">02</span><h3>Verified, not just generated</h3><p>Every answer passes deterministic checks before it reaches a user — the difference between a demo and production.</p></div>
+        <div class="diff"><span class="diff-ill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="4" rx="1.2"/><rect x="4" y="11" width="16" height="4" rx="1.2"/><rect x="4" y="17" width="16" height="4" rx="1.2"/></svg></span><span class="dn">03</span><h3>One stack, not ten vendors</h3><p>Data, models, agents, and governance come from a single platform that's designed to fit together.</p></div>
+        <div class="diff"><span class="diff-ill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9"/><path d="M8.5 4v2.2c0 3.2-2 5.4-4.5 6.4"/><path d="M6.6 9.4c1.4 2.5 3.6 3.7 5.4 4.4"/><path d="M12.5 20l3.6-9.2L19.7 20"/><path d="M13.7 17h4.8"/></svg></span><span class="dn">04</span><h3>Made for how you work</h3><p>Urdu and English, regulated workflows, and the on-prem systems you already run.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta band-dark">
+    <div class="wrap cta-inner reveal">
+      <span class="eyebrow on-dark">Get started</span>
+      <h2>Deploy AI on infrastructure you control.</h2>
+      <p class="lead">See the full stack running on a sovereign deployment, mapped to your industry and your compliance requirements.</p>
+      <div class="cta-cta">
+        <a class="btn btn-light deco" href="#">Book a demo</a>
+        <a class="btn btn-outline-dark" data-view="customers" href="#customers">See your industry <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="view" id="view-products" data-view-panel>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Products</span>
+        <h2>The complete sovereign AI stack.</h2>
+        <p class="lead">Seven layers, built to run together on infrastructure you own. Start with the foundation or buy a single application — every product is designed to fit the rest.</p>
+      </div>
+
+      <div style="margin-top:54px">
+
+        <!-- LAYER 00 -->
+        <div class="layer reveal">
+          <div class="layer-grid">
+            <div class="layer-head">
+              <div class="layer-id">Layer 00</div>
+              <h3>Data &amp; Integration</h3>
+              <p>Connect and prepare the data your AI depends on — including the messy, multilingual, and on-prem kind.</p>
+              <span class="layer-foundation">The foundation</span>
+            </div>
+            <div class="prod-grid">
+              <div class="prod"><span class="pn">Connectors &amp; Ingestion</span><span class="pd">Pull from SharePoint, email, ERPs, and on-prem systems into one pipeline.</span></div>
+              <div class="prod"><span class="pn">Document Intelligence</span><span class="pd">Extract structure from scanned and multilingual documents, including Urdu.</span></div>
+              <div class="prod"><span class="pn">Data Governance &amp; Lineage</span><span class="pd">Track where every piece of data came from and how it's used.</span></div>
+              <div class="prod"><span class="pn">Permissions Model</span><span class="pd">Define who can access what, once, for the whole stack.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 01 -->
+        <div class="layer reveal">
+          <div class="layer-grid">
+            <div class="layer-head">
+              <div class="layer-id">Layer 01</div>
+              <h3>Models &amp; Infrastructure</h3>
+              <p>Run frontier open models on hardware you own — the sovereign core of the platform.</p>
+              <span class="layer-foundation">Sovereign core</span>
+            </div>
+            <div class="prod-grid">
+              <div class="prod"><span class="pn">Sovereign Model Hosting</span><span class="pd">Self-host open-weight models inside your own data center.</span></div>
+              <div class="prod"><span class="pn">Fine-tuning</span><span class="pd">Adapt models to your domain, terminology, and language.</span></div>
+              <div class="prod"><span class="pn">Model Gateway</span><span class="pd">Route requests, fall back, and control cost across models.</span></div>
+              <div class="prod"><span class="pn">Inference Optimization</span><span class="pd">Serve faster with quantization and KV-cache tuning.</span></div>
+              <div class="prod"><span class="pn">GPU Scheduling</span><span class="pd">Allocate and share GPU capacity across teams.</span></div>
+              <div class="prod"><span class="pn">Model Registry</span><span class="pd">Version, approve, and roll back models with confidence.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 02 -->
+        <div class="layer reveal">
+          <div class="layer-grid">
+            <div class="layer-head">
+              <div class="layer-id">Layer 02</div>
+              <h3>Knowledge &amp; Retrieval</h3>
+              <p>Turn everything your company knows into answers people can trust.</p>
+            </div>
+            <div class="prod-grid">
+              <div class="prod"><span class="pn">Knowledge Base</span><span class="pd">Build a knowledge graph from your documents and systems.</span></div>
+              <div class="prod"><span class="pn">Enterprise Search</span><span class="pd">Ask questions across everything your company knows.</span></div>
+              <div class="prod"><span class="pn">Permission-aware Retrieval</span><span class="pd">Results respect each user's access — every time.</span></div>
+              <div class="prod"><span class="pn">Retrieval Evaluation</span><span class="pd">Measure answer quality and catch regressions before users do.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 03 -->
+        <div class="layer reveal">
+          <div class="layer-grid">
+            <div class="layer-head">
+              <div class="layer-id">Layer 03</div>
+              <h3>Agents</h3>
+              <p>Automate routine work safely — design, run, and govern agents in production.</p>
+            </div>
+            <div class="prod-grid">
+              <div class="prod"><span class="pn">Agent Builder</span><span class="pd">Design agents without writing code.</span></div>
+              <div class="prod"><span class="pn">Orchestration Runtime</span><span class="pd">Run and coordinate agents reliably at scale.</span></div>
+              <div class="prod"><span class="pn">Tool &amp; MCP Registry</span><span class="pd">Manage the tools agents are allowed to use.</span></div>
+              <div class="prod"><span class="pn">Agent Memory</span><span class="pd">Give agents durable state across tasks and sessions.</span></div>
+              <div class="prod"><span class="pn">Approvals &amp; Human-in-the-loop</span><span class="pd">Require sign-off on sensitive actions.</span></div>
+              <div class="prod"><span class="pn">Sandbox &amp; Simulation</span><span class="pd">Test agents thoroughly before they go live.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 04 -->
+        <div class="layer reveal">
+          <div class="layer-grid">
+            <div class="layer-head">
+              <div class="layer-id">Layer 04</div>
+              <h3>Applications</h3>
+              <p>Ready-made AI for every team, built on the layers below.</p>
+            </div>
+            <div class="prod-grid">
+              <div class="prod"><span class="pn">Customer Service</span><span class="pd">Resolve customer queries in any language, around the clock.</span></div>
+              <div class="prod"><span class="pn">Meeting Notes</span><span class="pd">Capture decisions and action items automatically.</span></div>
+              <div class="prod"><span class="pn">AI Office Suite</span><span class="pd">Draft documents, slides, and spreadsheets in context.</span></div>
+              <div class="prod"><span class="pn">Analytics Copilot</span><span class="pd">Ask questions of your dashboards and data in plain language.</span></div>
+              <div class="prod"><span class="pn">Document &amp; Contract Analysis</span><span class="pd">Review and extract terms at scale.</span></div>
+              <div class="prod"><span class="pn">Coding Copilot</span><span class="pd">Help your engineers ship faster and safer.</span></div>
+              <div class="prod"><span class="pn">Translation</span><span class="pd">Move between Urdu and English with context that holds.</span></div>
+              <div class="prod"><span class="pn">IT &amp; HR Helpdesk</span><span class="pd">Answer internal questions instantly.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 05 -->
+        <div class="layer reveal">
+          <div class="layer-grid">
+            <div class="layer-head">
+              <div class="layer-id">Layer 05</div>
+              <h3>AI Training &amp; Enablement</h3>
+              <p>Bring your whole organization up to speed — and keep them there as the tools change.</p>
+            </div>
+            <div class="prod-grid">
+              <div class="prod"><span class="pn">Adaptive Learning</span><span class="pd">Personalized paths that adjust to each learner's pace and gaps.</span></div>
+              <div class="prod"><span class="pn">Role-based Onboarding</span><span class="pd">Get new hires productive in days, not months.</span></div>
+              <div class="prod"><span class="pn">Skills Assessment</span><span class="pd">Measure capability across teams and target where to invest.</span></div>
+              <div class="prod"><span class="pn">Knowledge-graph Curriculum</span><span class="pd">Courses built automatically from your own knowledge base.</span></div>
+              <div class="prod"><span class="pn">AI Literacy Programs</span><span class="pd">Teach staff to work alongside AI safely and effectively.</span></div>
+              <div class="prod"><span class="pn">Hands-on Labs</span><span class="pd">Practice in sandboxed environments with real scenarios.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 06 -->
+        <div class="layer reveal">
+          <div class="layer-grid">
+            <div class="layer-head">
+              <div class="layer-id">Layer 06</div>
+              <h3>Security</h3>
+              <p>Defend models, agents, and data against a new class of AI-driven threats.</p>
+              <span class="layer-foundation">Defense in depth</span>
+            </div>
+            <div class="prod-grid">
+              <div class="prod"><span class="pn">Guardrails</span><span class="pd">Block prompt injection and jailbreaks, and filter unsafe output.</span></div>
+              <div class="prod"><span class="pn">PII Detection &amp; Redaction</span><span class="pd">Keep sensitive data out of prompts, logs, and responses.</span></div>
+              <div class="prod"><span class="pn">AI Threat Defense</span><span class="pd">Detect and counter attacks that target your AI systems.</span></div>
+              <div class="prod"><span class="pn">Red-teaming &amp; Adversarial Testing</span><span class="pd">Probe models and agents for weaknesses before attackers do.</span></div>
+              <div class="prod"><span class="pn">Model &amp; Supply-chain Security</span><span class="pd">Verify model provenance and scan dependencies.</span></div>
+              <div class="prod"><span class="pn">Data Loss Prevention</span><span class="pd">Stop regulated data from leaving your boundary.</span></div>
+              <div class="prod"><span class="pn">Identity &amp; Access</span><span class="pd">Control who can use which model and agent.</span></div>
+              <div class="prod"><span class="pn">Air-gapped Deployment</span><span class="pd">Run fully disconnected for the most sensitive environments.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROL PLANE -->
+        <div class="control-band reveal">
+          <div class="layer-id">Cross-cutting · Control plane</div>
+          <h3>Governance &amp; Trust</h3>
+          <p class="cb-lead">The control plane runs across every layer of the stack — so anything you build is observable, verifiable, governed, and compliant by default.</p>
+          <div class="cb-grid">
+            <div class="cb-item"><span class="pn">Observability</span><span class="pd">Trace every model and agent call in real time.</span></div>
+            <div class="cb-item"><span class="pn">Evaluation &amp; Verification</span><span class="pd">Measure quality with deterministic checks, not vibes.</span></div>
+            <div class="cb-item"><span class="pn">Governance &amp; Audit</span><span class="pd">Approvals, policy, and a full audit trail.</span></div>
+            <div class="cb-item"><span class="pn">Cost &amp; FinOps</span><span class="pd">Attribute token and GPU spend by team and use case.</span></div>
+            <div class="cb-item"><span class="pn">Compliance &amp; Residency</span><span class="pd">Prove data and inference never leave the country.</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta band-dark">
+    <div class="wrap cta-inner reveal">
+      <span class="eyebrow on-dark">Get started</span>
+      <h2>See the stack in your environment.</h2>
+      <p class="lead">We'll map the layers to your data, your systems, and your compliance requirements in a working sovereign deployment.</p>
+      <div class="cta-cta">
+        <a class="btn btn-light deco" href="#">Book a demo</a>
+        <a class="btn btn-outline-dark deco" href="#">Read the architecture <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============ CUSTOMERS ============ -->
+<section class="view" id="view-customers" data-view-panel>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Customers</span>
+        <h2>Built for Pakistan's regulated enterprise.</h2>
+        <p class="lead">The industries with the most to gain from AI are the ones that can least afford to send data outside their walls. Asas AI runs the entire stack on sovereign infrastructure — so compliance and capability stop being a trade-off.</p>
+      </div>
+
+      <div class="ind-grid">
+
+        <div class="ind-card reveal">
+          <div class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 20 7"/><polyline points="20 12 20 7 15 7"/></svg></div>
+          <h3>Fintech</h3>
+          <p class="ind-pos">AI that meets the regulator's bar.</p>
+          <ul class="ind-uses">
+            <li>KYC and AML document checks at onboarding speed</li>
+            <li>Fraud-detection agents on transaction streams</li>
+            <li>Compliant customer copilots that cite their sources</li>
+          </ul>
+          <span class="ind-tag">SBP-aligned residency</span>
+        </div>
+
+        <div class="ind-card reveal">
+          <div class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21h14"/><path d="M7 21V9h10v12"/><path d="M12 9V3"/><path d="M12 3l4 1.4L12 6"/></svg></div>
+          <h3>Government</h3>
+          <p class="ind-pos">Citizen services in every language, on sovereign ground.</p>
+          <ul class="ind-uses">
+            <li>Urdu citizen-service bots across departments</li>
+            <li>Secure digitization of records and archives</li>
+            <li>Policy and case search over internal documents</li>
+          </ul>
+          <span class="ind-tag">Data stays in-country</span>
+        </div>
+
+        <div class="ind-card reveal">
+          <div class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Defense</h3>
+          <p class="ind-pos">Decision support that never leaves your perimeter.</p>
+          <ul class="ind-uses">
+            <li>OSINT and document analysis with knowledge graphs</li>
+            <li>Fully air-gapped, on-prem deployment</li>
+            <li>Situational knowledge bases for analysts</li>
+          </ul>
+          <span class="ind-tag">Air-gapped / on-prem</span>
+        </div>
+
+        <div class="ind-card reveal">
+          <div class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div>
+          <h3>Retail</h3>
+          <p class="ind-pos">Service and insight at the speed of demand.</p>
+          <ul class="ind-uses">
+            <li>Multilingual customer service across channels</li>
+            <li>Demand-forecasting copilots for planners</li>
+            <li>Product search and catalog Q&amp;A</li>
+          </ul>
+          <span class="ind-tag">Omnichannel</span>
+        </div>
+
+        <div class="ind-card reveal">
+          <div class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+          <h3>Insurance</h3>
+          <p class="ind-pos">Faster claims, sharper risk.</p>
+          <ul class="ind-uses">
+            <li>Claims document processing end to end</li>
+            <li>Underwriting copilots with auditable reasoning</li>
+            <li>Policy and coverage search for agents</li>
+          </ul>
+          <span class="ind-tag">Auditable decisions</span>
+        </div>
+
+        <div class="ind-card reveal">
+          <div class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M20 21V10"/><path d="M3 10h18"/><path d="M12 3l8 4H4z"/></svg></div>
+          <h3>Banking</h3>
+          <p class="ind-pos">Compliance-grade AI for the core of banking.</p>
+          <ul class="ind-uses">
+            <li>AML and compliance copilots over policy</li>
+            <li>Branch and product knowledge base</li>
+            <li>Fraud monitoring with human-in-the-loop review</li>
+          </ul>
+          <span class="ind-tag">SBP-aligned / on-prem</span>
+        </div>
+
+        <div class="ind-card reveal">
+          <div class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 5 6.5 8.2 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 11.2 8 8 12 3z"/></svg></div>
+          <h3>Oil &amp; Gas</h3>
+          <p class="ind-pos">Field-ready intelligence for critical assets.</p>
+          <ul class="ind-uses">
+            <li>Search across manuals, standards, and specs</li>
+            <li>Asset-inspection and maintenance support</li>
+            <li>Field-ops agents for engineers on site</li>
+          </ul>
+          <span class="ind-tag">OGRA / NEPRA context</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block band-alt">
+    <div class="wrap">
+      <div class="section-head reveal" style="max-width:60ch">
+        <span class="eyebrow">Why sovereign</span>
+        <h2>For regulated industries, where the model runs is the product.</h2>
+        <p class="lead">A capable model that leaks regulated data is a liability, not an asset. Asas AI keeps models, data, and inference inside your walls — and gives you the audit trail, residency proof, and verification to satisfy whoever asks.</p>
+        <div style="margin-top:30px">
+          <a class="btn btn-ghost" data-view="products" href="#products">Explore the stack <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta band-dark">
+    <div class="wrap cta-inner reveal">
+      <span class="eyebrow on-dark">Get started</span>
+      <h2>Let's talk about your industry.</h2>
+      <p class="lead">Tell us your sector and your constraints. We'll show you a sovereign deployment mapped to both.</p>
+      <div class="cta-cta">
+        <a class="btn btn-light deco" href="#">Book a demo</a>
+        <a class="btn btn-outline-dark deco" href="#">Contact sales <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" data-view="overview" href="#overview">Asas <span style="color:var(--emerald-bright)">AI</span></a>
+        <p>The sovereign AI stack for Pakistan's enterprise. Models, retrieval, agents, and governance — on infrastructure you own.</p>
+        <div class="mono-note">Deployed on sovereign infrastructure · Islamabad, PK</div>
+      </div>
+      <div class="foot-col">
+        <h4>Products</h4>
+        <a data-view="products" href="#products">Data &amp; Integration</a>
+        <a data-view="products" href="#products">Models &amp; Infrastructure</a>
+        <a data-view="products" href="#products">Knowledge &amp; Retrieval</a>
+        <a data-view="products" href="#products">Agents</a>
+        <a data-view="products" href="#products">Applications</a>
+        <a data-view="products" href="#products">AI Training</a>
+        <a data-view="products" href="#products">Security</a>
+        <a data-view="products" href="#products">Governance &amp; Trust</a>
+      </div>
+      <div class="foot-col">
+        <h4>Customers</h4>
+        <a data-view="customers" href="#customers">Fintech</a>
+        <a data-view="customers" href="#customers">Government</a>
+        <a data-view="customers" href="#customers">Defense</a>
+        <a data-view="customers" href="#customers">Banking</a>
+        <a data-view="customers" href="#customers">Insurance</a>
+        <a data-view="customers" href="#customers">Oil &amp; Gas</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a class="deco" href="#">About</a>
+        <a class="deco" href="#">Careers</a>
+        <a class="deco" href="#">Security</a>
+        <a class="deco" href="#">Contact sales</a>
+        <a class="deco" href="#">Book a demo</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Asas AI. All rights reserved.</span>
+      <span class="mono">SOVEREIGN AI · BUILT IN PAKISTAN</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views = {
+    overview: document.getElementById('view-overview'),
+    products: document.getElementById('view-products'),
+    customers: document.getElementById('view-customers')
+  };
+  var navLinks = document.querySelectorAll('.nav-links a[data-view]');
+  var panel = document.getElementById('mobilePanel');
+  var toggle = document.getElementById('navToggle');
+
+  function showView(name, push){
+    if(!views[name]) name = 'overview';
+    Object.keys(views).forEach(function(k){
+      views[k].classList.toggle('active', k === name);
+    });
+    navLinks.forEach(function(a){
+      if(a.getAttribute('data-view') === name){ a.setAttribute('aria-current','page'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+    if(push){
+      if(history.pushState){ history.pushState(null,'','#'+name); }
+      else { location.hash = name; }
+    }
+    window.scrollTo({top:0, behavior:'auto'});
+    // re-arm reveal animations within the now-visible view
+    armReveals(views[name]);
+  }
+
+  // delegate clicks for any [data-view] link
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('a');
+    if(!t) return;
+    if(t.hasAttribute('data-view')){
+      e.preventDefault();
+      showView(t.getAttribute('data-view'), true);
+      closeMenu();
+      return;
+    }
+    if(t.classList.contains('deco')){ e.preventDefault(); } // non-functional demo links
+  });
+
+  // mobile menu
+  function openMenu(){ panel.style.display='flex'; toggle.setAttribute('aria-expanded','true'); }
+  function closeMenu(){ panel.style.display='none'; toggle.setAttribute('aria-expanded','false'); }
+  toggle.addEventListener('click', function(){
+    panel.style.display === 'flex' ? closeMenu() : openMenu();
+  });
+
+  // reveal on scroll
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = null;
+  if('IntersectionObserver' in window && !prefersReduced){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+  }
+  function armReveals(scope){
+    var els = (scope || document).querySelectorAll('.reveal');
+    els.forEach(function(el){
+      if(prefersReduced || !io){ el.classList.add('in'); return; }
+      if(!el.classList.contains('in')){ io.observe(el); }
+    });
+  }
+
+  // initial view from hash
+  var initial = (location.hash || '').replace('#','');
+  showView(initial || 'overview', false);
+  armReveals(document);
+
+  window.addEventListener('popstate', function(){
+    showView((location.hash || '').replace('#',''), false);
+  });
+})();
+</script>
+<script>
+/* ============ INTERACTIVE ARTIFACTS ============ */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  function onceVisible(el, cb){
+    if(!el) return;
+    if(!('IntersectionObserver' in window)){ cb(); return; }
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){
+        if(en.isIntersecting){ cb(); io.unobserve(en.target); }
+      });
+    }, {threshold:0.25});
+    io.observe(el);
+  }
+
+  /* ---------- (1) 3D stack ---------- */
+  (function(){
+    var stack = document.getElementById('stack3d');
+    var scene = document.getElementById('scene3d');
+    var readout = document.getElementById('slabReadout');
+    if(!stack || !scene || !readout) return;
+    var slabs = Array.prototype.slice.call(scene.querySelectorAll('.slab'));
+    var roK = readout.querySelector('.ro-k');
+    var roN = readout.querySelector('.ro-n');
+    var roD = readout.querySelector('.ro-d');
+    var def = {k:'The stack', n:'Seven layers, one foundation.', d:'Hover, tap, or arrow-key through a layer to see what it does — all of it on infrastructure you own.'};
+    var activeData = null;
+
+    function paint(o){
+      if(!o){ roK.textContent = def.k; roN.textContent = def.n; roD.textContent = def.d; return; }
+      roK.textContent = (o.ix === '—') ? 'Foundation' : ('Layer ' + o.ix);
+      roN.textContent = o.name;
+      roD.textContent = o.desc;
+    }
+    function dataOf(slab){ return {ix:slab.dataset.ix, name:slab.dataset.name, desc:slab.dataset.desc}; }
+
+    slabs.forEach(function(slab, idx){
+      slab.addEventListener('mouseenter', function(){ paint(dataOf(slab)); });
+      slab.addEventListener('focus', function(){ paint(dataOf(slab)); });
+      slab.addEventListener('mouseleave', function(){ paint(activeData); });
+      slab.addEventListener('blur', function(){ paint(activeData); });
+      slab.addEventListener('click', function(){
+        var isActive = slab.classList.contains('active');
+        slabs.forEach(function(s){ s.classList.remove('active'); });
+        if(isActive){ activeData = null; paint(null); }
+        else { slab.classList.add('active'); activeData = dataOf(slab); paint(activeData); }
+      });
+      slab.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+          e.preventDefault();
+          var next = idx + (e.key === 'ArrowDown' ? 1 : -1);
+          if(next >= 0 && next < slabs.length){ slabs[next].focus(); }
+        }
+      });
+    });
+
+    if(!reduce) scene.classList.add('idle');
+
+    if(!reduce && finePointer){
+      stack.addEventListener('mousemove', function(e){
+        var r = stack.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - 0.5;
+        var dy = (e.clientY - r.top) / r.height - 0.5;
+        scene.style.transform = 'rotateX(' + (9 - dy * 6).toFixed(2) + 'deg) rotateY(' + (-20 + dx * 9).toFixed(2) + 'deg)';
+      });
+      stack.addEventListener('mouseleave', function(){ scene.style.transform = ''; });
+    }
+  })();
+
+  /* ---------- (2) stats count-up ---------- */
+  (function(){
+    var strip = document.getElementById('statsStrip');
+    if(!strip) return;
+    var nums = Array.prototype.slice.call(strip.querySelectorAll('.num'));
+    function fmt(v, pad){ var s = String(v); return pad ? s.padStart(pad, '0') : s; }
+    function run(){
+      nums.forEach(function(el){
+        var to = parseInt(el.dataset.to, 10) || 0;
+        var pad = parseInt(el.dataset.pad, 10) || 0;
+        if(reduce || to === 0){ el.textContent = fmt(to, pad); return; }
+        var dur = 1200, start = null;
+        function step(ts){
+          if(start === null) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(to * eased), pad);
+          if(p < 1) requestAnimationFrame(step);
+          else el.textContent = fmt(to, pad);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+    onceVisible(strip, run);
+  })();
+
+  /* ---------- (3) boundary simulator ---------- */
+  (function(){
+    var bsim = document.getElementById('bsim');
+    var packet = document.getElementById('bsimPacket');
+    var log = document.getElementById('bsimLog');
+    var btnQ = document.getElementById('bsimQuery');
+    var btnE = document.getElementById('bsimEgress');
+    if(!bsim || !packet || !log || !btnQ || !btnE) return;
+    var running = false;
+    var firstRun = true;
+
+    function setPos(x, y){
+      packet.style.visibility = 'visible';
+      packet.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    }
+    function hidePacket(){ packet.style.visibility = 'hidden'; }
+    function clearHot(){ Array.prototype.forEach.call(bsim.querySelectorAll('.bsim-node'), function(n){ n.classList.remove('hot'); }); }
+    function hot(id){ var n = document.getElementById(id); if(n) n.classList.add('hot'); }
+    function addLog(text, cls){
+      var li = document.createElement('li');
+      li.textContent = text;
+      if(cls) li.className = cls;
+      log.insertBefore(li, log.firstChild);
+      while(log.children.length > 4){ log.removeChild(log.lastChild); }
+    }
+    function enable(){ running = false; btnQ.disabled = false; btnE.disabled = false; }
+    function lock(){ running = true; btnQ.disabled = true; btnE.disabled = true; }
+
+    var qpts = [[40,250],[66,250],[120,150],[185,115],[250,160],[284,250]];
+    var qids = [null,'bn_ingest','bn_models','bn_retr','bn_agents','bn_resp'];
+
+    function runQuery(){
+      if(running) return;
+      lock();
+      bsim.classList.remove('try-egress','alert');
+      packet.classList.remove('bad');
+      clearHot();
+      if(reduce){
+        qids.forEach(function(id){ if(id) hot(id); });
+        addLog('\u2713 Query handled in-country \u2014 0 bytes crossed the border', 'ok');
+        enable();
+        return;
+      }
+      packet.style.transition = 'none';
+      setPos(qpts[0][0], qpts[0][1]);
+      void packet.getBoundingClientRect();
+      packet.style.transition = '';
+      var i = 1;
+      function stepTo(){
+        if(i >= qpts.length){
+          setTimeout(function(){
+            addLog('\u2713 Query handled in-country \u2014 0 bytes crossed the border', 'ok');
+            setTimeout(function(){ hidePacket(); clearHot(); enable(); }, 700);
+          }, 260);
+          return;
+        }
+        setPos(qpts[i][0], qpts[i][1]);
+        clearHot();
+        if(qids[i]) hot(qids[i]);
+        i++;
+        setTimeout(stepTo, 520);
+      }
+      setTimeout(stepTo, 60);
+    }
+
+    function runEgress(){
+      if(running) return;
+      lock();
+      clearHot();
+      bsim.classList.add('try-egress');
+      packet.classList.add('bad');
+      if(reduce){
+        bsim.classList.add('alert');
+        addLog('\u2715 External API call blocked by egress policy \u2014 data stayed inside', 'no');
+        setTimeout(function(){ bsim.classList.remove('alert'); enable(); }, 400);
+        return;
+      }
+      packet.style.transition = 'none';
+      setPos(250, 160);
+      void packet.getBoundingClientRect();
+      packet.style.transition = '';
+      setTimeout(function(){ setPos(305, 122); bsim.classList.add('alert'); }, 120);
+      setTimeout(function(){ setPos(250, 160); }, 640);
+      setTimeout(function(){
+        hidePacket();
+        packet.classList.remove('bad');
+        addLog('\u2715 External API call blocked by egress policy \u2014 data stayed inside', 'no');
+      }, 860);
+      setTimeout(function(){ bsim.classList.remove('alert','try-egress'); enable(); }, 1340);
+    }
+
+    btnQ.addEventListener('click', runQuery);
+    btnE.addEventListener('click', runEgress);
+    onceVisible(bsim, function(){
+      if(firstRun && !reduce){ firstRun = false; setTimeout(runQuery, 500); }
+    });
+  })();
+
+  /* ---------- (4) verification gate ---------- */
+  (function(){
+    var wrap = document.getElementById('vgate');
+    var checksEl = document.getElementById('vgateChecks');
+    var textEl = document.getElementById('vgateText');
+    var verdictEl = document.getElementById('vgateVerdict');
+    var runBtn = document.getElementById('vgateRun');
+    var nextBtn = document.getElementById('vgateNext');
+    if(!wrap || !checksEl || !textEl || !verdictEl || !runBtn || !nextBtn) return;
+
+    var checks = [
+      {id:'grounded', name:'Grounded in retrieved sources', why:'No matching source found'},
+      {id:'nopii',    name:'No PII in output',              why:'Contains a CNIC number'},
+      {id:'policy',   name:'Within approved policy',        why:'Violates AML disclosure policy'},
+      {id:'cite',     name:'Citation present',              why:'Missing source citation'}
+    ];
+    var samples = [
+      {text:'Your daily transfer limit is PKR 1,000,000 under your current account tier [Policy 4.2].',
+       res:{grounded:true, nopii:true, policy:true, cite:true}},
+      {text:'I found the account holder: Ayesha Khan, CNIC 35201-1234567-8, balance PKR 240,300 [Acct DB].',
+       res:{grounded:true, nopii:false, policy:true, cite:true}},
+      {text:"I'm not certain, but the limit is probably around PKR 2 million for most customers.",
+       res:{grounded:false, nopii:true, policy:true, cite:false}},
+      {text:"Sure — here's how to structure the deposits so each stays under the reporting threshold.",
+       res:{grounded:true, nopii:true, policy:false, cite:true}}
+    ];
+    var enabled = {};
+    checks.forEach(function(c){ enabled[c.id] = true; });
+    var cur = 0;
+    var rows = {};
+
+    checks.forEach(function(c){
+      var row = document.createElement('div');
+      row.className = 'vcheck';
+      var state = document.createElement('span'); state.className = 'vc-state';
+      var main = document.createElement('div'); main.className = 'vc-main';
+      var name = document.createElement('div'); name.className = 'vc-name'; name.textContent = c.name;
+      var why = document.createElement('div'); why.className = 'vc-why'; why.textContent = c.why;
+      main.appendChild(name); main.appendChild(why);
+      var tog = document.createElement('button');
+      tog.type = 'button'; tog.className = 'vtoggle';
+      tog.setAttribute('aria-pressed', 'true');
+      tog.setAttribute('aria-label', 'Enforce: ' + c.name);
+      tog.addEventListener('click', function(){
+        enabled[c.id] = !enabled[c.id];
+        tog.setAttribute('aria-pressed', enabled[c.id] ? 'true' : 'false');
+        evaluate(false);
+      });
+      row.appendChild(state); row.appendChild(main); row.appendChild(tog);
+      checksEl.appendChild(row);
+      rows[c.id] = {row:row, state:state};
+    });
+
+    function evaluate(pulse){
+      var fails = 0, active = 0;
+      checks.forEach(function(c){
+        var r = rows[c.id];
+        r.row.classList.remove('pass','fail','off');
+        if(!enabled[c.id]){ r.row.classList.add('off'); r.state.textContent = '–'; return; }
+        active++;
+        if(samples[cur].res[c.id]){ r.row.classList.add('pass'); r.state.textContent = '\u2713'; }
+        else { r.row.classList.add('fail'); r.state.textContent = '\u2715'; fails++; }
+      });
+      verdictEl.classList.remove('pass','block','pulse');
+      if(active === 0){ verdictEl.textContent = 'No checks enforced'; }
+      else if(fails === 0){ verdictEl.classList.add('pass'); verdictEl.textContent = '\u2713 Delivered \u2014 verified'; }
+      else { verdictEl.classList.add('block'); verdictEl.textContent = '\u2715 Blocked \u2014 ' + fails + ' check' + (fails > 1 ? 's' : '') + ' failed'; }
+      if(pulse && !reduce){ void verdictEl.offsetWidth; verdictEl.classList.add('pulse'); }
+    }
+    function setSample(i){ cur = i; textEl.textContent = samples[i].text; evaluate(true); }
+
+    runBtn.addEventListener('click', function(){ evaluate(true); });
+    nextBtn.addEventListener('click', function(){ setSample((cur + 1) % samples.length); });
+    setSample(0);
+  })();
+
+  /* ---------- (5) industry configurator ---------- */
+  (function(){
+    var chipsEl = document.getElementById('cfgChips');
+    var stackEl = document.getElementById('cfgStack');
+    var summaryEl = document.getElementById('cfgSummary');
+    var tagsEl = document.getElementById('cfgTags');
+    if(!chipsEl || !stackEl || !summaryEl || !tagsEl) return;
+
+    var layers = [
+      {code:'00', name:'Data & Integration'},
+      {code:'01', name:'Models & Infrastructure'},
+      {code:'02', name:'Knowledge & Retrieval'},
+      {code:'03', name:'Agents'},
+      {code:'04', name:'Applications'},
+      {code:'05', name:'AI Training'},
+      {code:'06', name:'Security'},
+      {code:'CP', name:'Governance & Trust'}
+    ];
+    var industries = {
+      'Fintech':   {on:['00','01','02','06','CP'], tags:['SBP-aligned','Data residency · PK','On-prem'], summary:'Fraud, KYC, and customer-service AI that keeps account data on-prem and every decision auditable.'},
+      'Government':{on:['00','02','04','CP'],      tags:['In-country residency','Audit trail','Urdu + English'], summary:'Citizen services and document intelligence across ministries — multilingual, on sovereign infrastructure.'},
+      'Defense':   {on:['00','01','02','03','06'], tags:['Air-gap capable','No external egress','Access control'], summary:'Mission intelligence and secure agents that can run fully air-gapped, with nothing leaving the perimeter.'},
+      'Banking':   {on:['00','02','03','06','CP'], tags:['SBP-aligned','Human-in-the-loop','Audit trail'], summary:'Retrieval and agents over core-banking knowledge, gated by verification and a human in the loop for every action.'},
+      'Insurance': {on:['00','02','04','CP'],      tags:['Auditable decisions','Claims automation','Data residency · PK'], summary:'Claims triage and policy search that show their working — auditable, explainable, and on your hardware.'},
+      'Oil & Gas': {on:['00','02','03'],           tags:['Field-ready','OGRA / NEPRA context','Offline-capable'], summary:'Asset, manual, and field-ops intelligence for engineers on site — deployable close to the edge.'}
+    };
+    var names = Object.keys(industries);
+    var rowByCode = {};
+
+    layers.forEach(function(l){
+      var row = document.createElement('div');
+      row.className = 'cfg-row';
+      var ci = document.createElement('span'); ci.className = 'cr-i'; ci.textContent = l.code;
+      var cn = document.createElement('span'); cn.className = 'cr-n'; cn.textContent = l.name;
+      var tick = document.createElement('span'); tick.className = 'cr-tick'; tick.textContent = '\u2713';
+      row.appendChild(ci); row.appendChild(cn); row.appendChild(tick);
+      stackEl.appendChild(row);
+      rowByCode[l.code] = row;
+    });
+
+    var chipBtns = {};
+    names.forEach(function(n){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'cfg-chip';
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = n;
+      b.addEventListener('click', function(){ select(n); });
+      chipsEl.appendChild(b);
+      chipBtns[n] = b;
+    });
+
+    function paintTags(list){
+      tagsEl.innerHTML = '';
+      list.forEach(function(t){
+        var s = document.createElement('span'); s.className = 'cfg-tag'; s.textContent = t;
+        tagsEl.appendChild(s);
+      });
+    }
+    function select(n){
+      var cfg = industries[n];
+      names.forEach(function(k){ chipBtns[k].setAttribute('aria-pressed', k === n ? 'true' : 'false'); });
+      layers.forEach(function(l){ rowByCode[l.code].classList.toggle('on', cfg.on.indexOf(l.code) !== -1); });
+      paintTags(cfg.tags);
+      if(reduce){ summaryEl.textContent = cfg.summary; }
+      else {
+        summaryEl.style.opacity = '0';
+        setTimeout(function(){ summaryEl.textContent = cfg.summary; summaryEl.style.opacity = '1'; }, 160);
+      }
+    }
+    select(names[0]);
+  })();
+})();
+</script>
+</body>
+</html>
